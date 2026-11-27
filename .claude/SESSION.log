@@ -1,0 +1,9 @@
+# Session Log
+
+## 2026-11-27 - Complete pure-Java Zenoh 1.10.2 router implementation
+
+- Built the self-contained JDK 21 pure-Java Eclipse Zenoh 1.x (`VERSION = 0x09`, aligned to upstream `1.10.2`) router in `D:\DEV\PROJECTS\simple-zenoh-java-router` under the `io.mdudel.zenoh.router.*` package namespace with zero runtime dependencies.
+- Implemented all wire codecs (`Init`, `Open`, `Fragment`, `TransportOam`, `NetworkOam`, `Del`, `Query`, `Reply`, `Err`, `Request`, `Response`, `ResponseFinal`, `ConsolidationMode`, `QueryTarget`, `DeclareQueryable.QueryableInfo`, and verbatim `@` chunk isolation in `KeyExpr`).
+- Implemented virtual-thread server listeners for `tcp/`, `tls/` (TLS + mTLS + optional client auth), `ws/`, and `wss/` (pure-JDK RFC 6455 server framing), stateless AES-256-GCM `CookieCodec`, `ZenohRsaServerAuthenticator`, `RemoteFace` session handler (bidirectional `DeclareKeyExpr` interning, `Fragment` reassembly/splitting, 8-priority congestion queues, `KeepAlive` watchdog), and UDP multicast `RouterScoutResponder`.
+- Implemented `RoutingEngine`, `QueryMultiplexer`, `@/<zid>/router/**` JSON `AdminSpace`, `InMemoryStorage`, `RouterAcl`, zero-socket in-JVM `LocalZenohSession`, outbound `UpstreamBridge` (`tcp/`, `tls/`, `ws/`, `wss/` with `trustAllServers` and auto-reconnect), standalone CLI `ZenohJavaRouterMain` + `runRouter.bat`/`runRouter.sh`, `EmbeddedRouterSample`, JUnit 5 test suite, `README.md`, and `API.md`.
+- Next steps: commit to `main` and create matching `1.10.2` branch; connect to a GitHub remote when ready.
